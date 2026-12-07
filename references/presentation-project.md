@@ -2,9 +2,11 @@
 
 ## Configure the skill
 
-The [shared settings file](../settings.yaml) applies to every conversation using this copy of the skill. It sets `project_root` (the parent of all presentation project folders), `slide_creator_path` (the renderer checkout), and `default_slide_preset`. Resolve relative paths from the YAML file's directory. Absolute paths are also supported.
+The [shared settings file](../settings.yaml) applies to every conversation using this copy of the skill. It sets `project_root` (the parent of all presentation project folders), `slide_creator_path` (the renderer checkout), `default_slide_preset`, `default_genai_provider`, and `genai_providers` (provider keys and web chat URLs). Resolve relative paths from the YAML file's directory. Absolute paths are also supported.
 
 When the user asks to change a shared setting, edit its YAML value, preserve the other values, and report the effective value and resolved path where applicable. Store an absolute path when the user gives a path relative to their current directory. For a one-off folder override, use that folder for the requested action. A change to `project_root` affects future project lookup and creation. Existing projects stay at their current paths.
+
+`asset_pool_path` is the shared location for reusable slide downloads. Store project-specific asset references and usage notes in `evidence/asset-register.md` and resolve pool-relative paths against this setting.
 
 ## Select a project for the conversation
 
@@ -44,3 +46,20 @@ Add an instruction like this above the questionnaire:
 > Interview me using the guide below. Ask one question at a time, skip anything I've already answered, and wait for my reply before continuing. At the end, return a Markdown handoff with the answers, who supplied them, any existing source IDs, and open questions. Distinguish what I told you from assumptions and suggestions.
 
 To import, read the pasted handoff or transcript, preserve attribution and existing source IDs, and use the appropriate guide to save the discovery record or comparison handoff. Keep missing or unverified details open. Update the manifest based on what the import actually covers.
+
+## Open or fill a web chat
+
+For a browser handoff, use the provider named in the request or the YAML's `default_genai_provider`. Resolve its URL from `genai_providers` and pass both values to the script. Prepare a background file only if there is context the user has cleared for that provider. For comparison, include the cleared research summary and alternatives. The script uses only the named questionnaire and the explicitly supplied background file.
+
+A request to **start** either interview authorizes sending the questionnaire Markdown to the selected provider. Use `--fill --submit` for ChatGPT or Claude. Confirm submission only if the script reports `submitted`. If submission cannot be verified, report the result and link the saved prompt so the user can check the chat or paste it manually. For providers with manual paste only, use `--open` and report that the user still needs to paste and send. Conduct the interview in this conversation only if the user asks for that.
+
+Set `interview_script` to the absolute path of the skill's `scripts/interview_prompt.py`. Set `interview_type` to `discovery` or `comparison`.
+
+```bash
+python3 "$interview_script" "$project_path" "$interview_type" \
+  --provider "$provider" --url "$chat_url" --background-file "$background_path" --fill
+```
+
+Omit `--background-file` if there is no cleared background. Omit delivery flags to save the prompt only. On macOS, `--open` opens the provider's chat page and copies the prompt for manual paste. For an **open** request on ChatGPT or Claude, use `--fill` alone to leave the Markdown in the composer for review. For a **start** or explicit **send** request, append `--submit`.
+
+Chrome autofill requires a logged-in browser when the provider requires sign-in, macOS permission to control Chrome, and Chrome's **View → Developer → Allow JavaScript from Apple Events** setting. If the browser is unavailable, sign-in is needed, or the composer changes, the saved `interviews/<type>/prompt.md` remains available to paste. Gemini, Copilot, and Perplexity use `--open`.

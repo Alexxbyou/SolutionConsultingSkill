@@ -1,0 +1,30 @@
+# First-time setup: copy this template to settings.yaml in the skill folder
+# if settings.yaml does not exist. Edit settings.yaml for your installation.
+# Use "$sol-consulting show settings" to check the active configuration.
+# Relative paths are resolved from the directory containing settings.yaml.
+
+# Parent folder for all presentation projects. To change it, say:
+# "$sol-consulting set the project folder to /path/to/presentations"
+project_root: ../SolutionConsultingSkillPresentation
+
+# Shared pool for downloaded slide logos, icons, and backgrounds.
+asset_pool_path: ../SolutionConsultingSkillPresentation/Assets
+
+# Local slide-creator checkout directory containing main.py.
+slide_creator_path: slide-creator
+
+# Renderer preset used unless the project or current request specifies one.
+default_slide_preset: Strategy Consulting
+
+# Pick a key from genai_providers below. To change it, say:
+# "$sol-consulting set the default GenAI tool to Claude"
+default_genai_provider: chatgpt
+
+# Web chat URLs for interview handoff. ChatGPT and Claude support Chrome
+# autofill. Other providers open in the browser for manual paste.
+genai_providers:
+  chatgpt: https://chatgpt.com/
+  claude: https://claude.ai/new
+  gemini: https://gemini.google.com/app
+  copilot: https://copilot.com/
+  perplexity: https://www.perplexity.ai/

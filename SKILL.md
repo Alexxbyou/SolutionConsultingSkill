@@ -7,17 +7,20 @@ description: Create and resume customer presentation projects, run discovery and
 
 ## Choose the action
 
-Read [settings.yaml](settings.yaml) for shared defaults. Interpret the request after the skill mention as a conversational instruction. Use the project named in the request, then the project explicitly selected in this conversation, then the project containing the current working directory. Ask which project to use if none is available or the destination is ambiguous.
+Read [settings.yaml](settings.yaml) for shared defaults. If it is missing, initialize it from [settings_template.yaml](settings_template.yaml) before applying any requested settings changes. Interpret the request after the skill mention as a conversational instruction. Use the project named in the request, then the project explicitly selected in this conversation, then the project containing the current working directory. Ask which project to use if none is available or the destination is ambiguous.
 
 | Example request | Action |
 |---|---|
 | Show settings or set the project folder to /path/to/presentations | Read or update the requested shared settings in `settings.yaml` using the project guide. |
+| Set the default GenAI tool to Claude | Set `default_genai_provider` to a provider key listed in `settings.yaml`. |
 | Use project reinsurance-cross-sale for this session | Open the existing project, confirm its resolved path, and use that path for the rest of this conversation until the user selects another. |
 | Create a project reinsurance-cross-sale | Initialize a project or show the existing project's status. |
 | Show status or continue reinsurance-cross-sale | Read the project status and artifacts. For continue, resume the first applicable unfinished step. |
-| Start a discovery interview | Run Step 1 with the user. |
-| Research existing solutions or start a comparison interview | Run the requested part of Step 2. |
+| Start a discovery or comparison interview | [Launch the web interview](references/presentation-project.md#open-or-fill-a-web-chat) and submit the questionnaire Markdown to the requested provider or the configured default. For comparison, use the available research. |
+| Start a discovery or comparison interview here | Run the requested interview in this conversation. |
+| Research existing solutions | Run the research portion of Step 2. |
 | Export or import the discovery or comparison interview | Use the manual chat handoff in the project guide. |
+| Open the discovery or comparison interview in ChatGPT | Prepare the interview prompt and open the selected web chat using the [browser handoff instructions](references/presentation-project.md#open-or-fill-a-web-chat). |
 | Analyze evidence, write the storyboard, or render the proposal | Run Step 3, 4, or 5 directly using the saved or supplied inputs. |
 | Build the full proposal | Run the applicable steps in order, resuming from usable artifacts. Save partial work and wait when an interview needs the user's answer. |
 
@@ -39,13 +42,15 @@ Follow the [evidence analysis guide](references/solution-consulting-evidence-ana
 
 Use the [slide write-up guide](references/solution-consulting-slide-writeup-guide.md) and [eight-section template](references/solution-consulting-eight-section-slide-template.md) to prepare the customer-facing copy, exhibit intent, source references, speaker notes, and render-part plan.
 
+At the end of Step 4, use the [slides assets downloader](evidence-analytic-skills/slides-assets-downloader/SKILL.md) to source and download the logos, flowchart icons, and backgrounds required by the storyboard. Save reusable downloads under `asset_pool_path` from `settings.yaml`. Update the project asset register with local paths, source and usage details, and fallbacks before handing it to Step 5.
+
 ## 5. Render with the local slide-creator
 
 Resolve `slide_creator_path` from `settings.yaml`. Read the checkout's local `SKILL.md` and `references/generation-contract.md`. If the checkout is missing, its source is [kaisersong/slide-creator](https://github.com/kaisersong/slide-creator).
 
 Run from the proposal workspace and set `renderer` to the absolute path to the checkout's `main.py`. Use Python 3.10+ with the dependencies listed in `scripts/requirements-runtime.txt` installed. Set `preset` from the current request, then `project.json` under `settings.slide_preset`, then `default_slide_preset` in `settings.yaml`, in that order.
 
-Query the selected preset before converting the Step 4 storyboard to one schema-valid BRIEF JSON file per planned part. If the user requests the supporting research deck, use its Step 2 storyboard to create and render a separate brief with its own output path. Use the preset selected for the deck being rendered.
+Query the selected preset before converting the Step 4 storyboard to one schema-valid BRIEF JSON file per planned part. Resolve pool-relative paths in the asset register against `asset_pool_path` and use the preset's supported asset fields. If the user requests the supporting research deck, use its Step 2 storyboard to create and render a separate brief with its own output path. Use the preset selected for the deck being rendered.
 
 ```bash
 python3 "$renderer" --model-context --preset "$preset"

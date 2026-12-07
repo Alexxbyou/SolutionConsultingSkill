@@ -1,4 +1,12 @@
 # Relative paths are resolved from this file's directory.
 project_root: ../SolutionConsultingSkillPresentation
+asset_pool_path: ../SolutionConsultingSkillPresentation/Assets
 slide_creator_path: slide-creator
 default_slide_preset: Strategy Consulting
+default_genai_provider: chatgpt
+genai_providers:
+  chatgpt: https://chatgpt.com/
+  claude: https://claude.ai/new
+  gemini: https://gemini.google.com/app
+  copilot: https://copilot.com/
+  perplexity: https://www.perplexity.ai/
