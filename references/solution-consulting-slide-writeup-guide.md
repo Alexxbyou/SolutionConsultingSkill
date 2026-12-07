@@ -50,10 +50,38 @@ The storyboard is the reviewable master. For rendering, follow [Step 5 in the ma
 
 Stage 5 produces schema-valid `BRIEF.json` inputs from the storyboard. The repository documents **5–40 pages per brief**. Plan two compatible parts for the default 45-slide proposal, one for the 36 core slides and one for the 9 appendix slides. Keep one master page order and consistent visual identity across them. Adjust counts for any renderer-required opening or closing pages before approval. If one combined file is required, use a supported export or assembly workflow and check the resulting page order, notes, and visible content.
 
+## 6. Quality standards — anti-patterns to prevent
+
+Apply these rules when writing storyboard content and when reviewing rendered output. Each rule names a failure mode observed in prior deliverables.
+
+### Evidence cards and metrics
+- **Use real data values, not ordinal labels.** Evidence card metrics must be numbers with units — percentages, counts, durations, multipliers (e.g., `2×`, `9 months`, `THB 4M`, `5%→10%`). Never use ordinal labels such as `01`, `02`, `03` as the metric value; those render at display scale and communicate nothing.
+- **State the source qualifier on every metric.** Label assumed or illustrative figures as `[Assumed]` or `[Illustrative]`; label confirmed figures with the data owner or period. Do not leave metrics without a source label.
+- **Document all simulated or assumed data.** Whenever a numeric value is not client-confirmed, record it in a `simulated-data-log.md` file alongside the storyboard. Use the legend: `[DISC]` = from discovery interview, `[ASM]` = illustrative assumption, `[IND]` = industry benchmark, `[SIM]` = simulated for proposal clarity. This file must be updated before any external share.
+
+### Slide structure and density
+- **Minimum substantive content per slide.** Each content slide must carry at least three distinct evidence points, data rows, or logic steps. A single headline and two bullets is not a finished slide; it is an outline entry.
+- **Before/after slides require both panels.** Any before-and-after exhibit must have a populated `sc-before-panel` and a populated `sc-after-panel`, each with at least three items. An unpopulated panel means the argument is incomplete; fill it or choose a different layout.
+- **Tables require a header row and at least three data rows.** Use `<thead>` with `<th>` labels. A table with one row of data is not a table; it is a labelled fact. Use an evidence card instead, or find the remaining rows.
+- **Charts must carry actual data values inline.** Every bar, line, or scatter point must have a labelled numeric value. Do not insert a chart placeholder with a note to "confirm later"; either use real or illustrative numbers with status labels, or omit the chart until data is available.
+
+### Navigation and structure
+- **Agenda slides are required.** The proposal must include one global agenda slide immediately after the cover, and one section-divider agenda slide at the start of each major section transition. The current section heading must be visually distinguished (bold, accent colour) from future sections (muted). Omitting agenda slides removes orientation for the buyer.
+- **Slide headlines must be action conclusions, not topic labels.** Write the takeaway the buyer should retain, not the category name. `"AI scoring adds 22 incremental sales per month at current engagement volume"` is a headline. `"Proposed solution"` is a label.
+
+### Proposal-level consistency
+- **One workflow and one metric must connect sections 2, 3, and 6.** The bottleneck described in section 2, the scenario described in section 3, and the success measure in section 6 must reference the same process step and the same measurement. If they differ, the argument breaks.
+- **Distinguish baseline, target, and pilot acceptance criterion.** Label each separately and confirm that the pilot design measures the gap between them. A target that cannot be measured by the pilot design must either be revised or moved to a longer-horizon hypothesis.
+- **Capability claims in section 7 must cite a specific delivery.** Avoid generic capability lists. Each claim (e.g., "AI-enabled underwriting scoring") must name who delivered it, what outcome was measured, and whether the reference is shareable with this audience.
+
 ## Handoff checklist
 
 - The storyboard contains all eight sections, a slide count by section, an appendix allocation, and 40–50 pages in total.
 - Slide headlines alone tell a coherent story from problem to decision. The same workflow and metric connect the problem, proposed design, and acceptance criteria.
 - The recommendations reflect the strongest credible comparison. Prior results support the team’s ability to deliver and proposed results are labeled as targets or hypotheses.
 - All claims have sources or explicit status. Tables, flows and charts have enough content to render. Asset permissions and any material gaps are recorded.
+- Every evidence card metric is a real value with units and a source label — no ordinal numbers.
+- All before/after exhibits have both panels populated with at least three items each.
+- A global agenda slide appears after the cover, and section-divider agenda slides appear at each major section transition.
+- All simulated or assumed data is recorded in a `simulated-data-log.md` file alongside the storyboard.
 - Stage 5 receives the reviewed storyboard, source register, asset register, selected preset and render-part plan.

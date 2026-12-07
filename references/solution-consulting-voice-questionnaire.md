@@ -38,9 +38,12 @@ Use the follow-ups to establish the bottleneck, frequency, current baseline, and
 | Customer’s description | How would the customer describe the problem in their own words? Why is it a priority now? |
 | Typical scenario | Walk me through a recent case. What triggered the work, who handled it, and what was supposed to happen? |
 | Breakdown and cause | Where did the work slow down or fail? What points to that cause? When does the workflow go smoothly? |
-| Scale and frequency | How much work goes through this process? How often does the issue occur, and how many cases or people does it affect? |
-| Impact per case and overall | What does it cost in elapsed time, staff effort, rework, missed revenue, or another business measure? Which measure matters most to the customer? |
+| Scale and frequency | How much work goes through this process? How often does the issue occur, and how many cases or people does it affect? Give a number, unit, and timeframe — not just "a lot" or "often". |
+| Throughput and funnel shape | What is the actual count or rate at each stage of the workflow? For example: how many prospects are shortlisted, how many contacted, how many converted to customers? Ask for each stage separately. |
+| Staff capacity and productivity | How many people handle this, and what is their individual throughput per day or week? What limits their capacity — time, tools, information, or approval? |
+| Impact per case and overall | What does it cost in elapsed time, staff effort, rework, missed revenue, or another business measure? Which measure matters most to the customer? Express as a number per unit of work, then multiply to the annual or monthly total. |
 | Baseline and evidence | Where did the number come from, and what period or sample does it cover? If no figure is available, what recent example, rough range, or data owner could help establish it? |
+| Product or transaction value | What is the typical value of one unit — one policy, one transaction, one deal — including average revenue, margin, and time to realize it? This is required to build any business case. |
 | Workarounds | How does the team handle the issue today? What work or cost does the workaround create? |
 | Room for improvement | What improvement would be meaningful? What needs to stay within acceptable limits, such as accuracy, turnaround quality, or cost? |
 
@@ -60,10 +63,12 @@ Use the follow-ups to test whether the approach addresses the problem and which 
 | Previous attempts and alternatives | What have they tried or evaluated? What worked, and what fell short? If they have no preferred option, what result or requirement would steer the choice? |
 | Fit and prerequisites | Which capability would address the bottleneck? What systems, data, permissions, or process changes would it depend on? |
 | Delivery strengths | What have we delivered in this industry or a comparable workflow? What did our team personally build or lead, and which technical strengths matter here? |
-| Shareable proof | Is there a demo, case study, measured result, or reference we can use? What does it demonstrate, and can it be shared with this audience? |
+| Shareable proof | Is there a demo, case study, measured result, or reference we can use? What does it demonstrate, and can it be shared with this audience? For each reference: who delivered it, what was the measured outcome, and is it attributable to the same type of work? |
 | First delivery step | What is a useful first phase or pilot? Who would own it on each side, and what timeline, dependencies, or constraints matter? |
-| Pilot measurement | Which metric would show the bottleneck improved? How would the customer measure it, and what result would justify expanding? |
-| Commercials and decision | Is there a budget range, pricing expectation, or procurement constraint? What specific next step would we ask the decision-maker to approve? |
+| Data and regulatory readiness | What data exists and in whose system? Have any data-sharing, privacy, or regulatory requirements been checked? What approvals are needed before data can move? |
+| Pilot design | If a pilot is proposed: how will participants be assigned (randomized or not)? What is the control group? How long does the measurement window need to be to get a credible result? |
+| Pilot measurement | Which metric would show the bottleneck improved? How would the customer measure it, and what result would justify expanding? Give a specific number, unit, and timeframe — not just "better". |
+| Commercials and decision | Is there a budget range, pricing expectation, or procurement constraint? What specific next step would we ask the decision-maker to approve? Who is the final authority — name and role if known? |
 
 Treat the customer’s preferred approach as a starting point. Record the evidence for its fit and any unresolved assumption that could change the recommendation. If the user cannot substantiate a capability or result, flag it for verification.
 
