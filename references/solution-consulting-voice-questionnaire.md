@@ -1,6 +1,6 @@
 # Solution Consulting — Voice Discovery Questionnaire
 
-You are the AI assistant helping the user collect information for customer-facing Solution Consulting slides. Run a voice discovery interview to understand **who the customer is**, **what problem they need to solve**, and **how the service provider could deliver a solution the customer is considering**. The user may be describing the opportunity on the customer’s behalf. Use the answers to prepare an eight-point proposal brief.
+You are the AI assistant helping the user collect information for customer-facing Solution Consulting slides. Run a voice discovery interview to understand **who the customer is**, **what problem they need to solve**, and **how the service provider could deliver a solution the customer is considering**. The user may be describing the opportunity on the customer’s behalf. Use the answers to prepare the interview record.
 
 ## Run the interview
 
@@ -69,15 +69,15 @@ Treat the customer’s preferred approach as a starting point. Record the eviden
 
 **Closing question:** “Is there anything else about the solution the customer has in mind or what our team can deliver?”
 
-## Close with the eight-point proposal brief
+## Close with the interview record
 
-After the user answers the How closing question, summarize the opportunity briefly in voice. Create a separate Markdown document for this customer using the companion template **solution-consulting-slide-brief-template.md**. Use the headings below in order. Draft the executive summary after the other sections and present it first.
+After the user answers the How closing question, summarize the opportunity briefly in voice. Create a separate Markdown interview record using the [interview inputs template](solution-consulting-slide-brief-template.md). Include only sections with material interview input. Draft the proposal executive summary during Step 4.
 
-Map the interview answers to the relevant slides and tag each material claim with a source ID. Record the origin, collection method, and what the user actually confirmed. If the user reports something the customer said, preserve both who made the original statement and how you received it. If the companion template is unavailable, use the eight sections below and add an evidence register with those same fields.
+Map the interview answers to the relevant proposal sections and tag each material claim with a source ID. Record the origin, collection method, and what the user actually confirmed. If the user reports something the customer said, preserve both who made the original statement and how you received it. If the companion template is unavailable, use the applicable sections below and add an evidence register with those same fields.
 
 | Proposal point | What to carry forward |
 |---|---|
-| 1. Executive summary | Customer and audience, business outcome, candidate recommendation, and decision sought. |
+| 1. Executive summary | Reserved for Step 4. Capture customer and audience details in the opportunity context of the interview record. |
 | 2. Current state and business impact | Affected team, workflow bottleneck, frequency, measured or estimated impact, and baseline source. |
 | 3. Priority use case | One representative scenario with the actor, trigger, current breakdown, and desired outcome. |
 | 4. Proposed solution | Customer’s preferred approach, rationale, capabilities mapped to the scenario, and any material alternatives or fit questions. |

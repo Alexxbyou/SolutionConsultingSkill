@@ -4,7 +4,7 @@ You are the AI assistant drafting a customer-facing solution proposal. Turn the 
 
 ## 1. Assemble the inputs
 
-Read the Who, What, and How interview record, the Existing Solutions Research report, the Past Delivery Evidence summary, and the Proposal Comparison and Evidence handoff when available. Use the proposal sections already tagged in those inputs as your starting point. Preserve source IDs, customer context, measured baselines, qualifications, and sharing restrictions. Keep customer facts, external findings, prior results, and proposed targets clear in the wording. Record material gaps or conflicting inputs for review. A claim can move to a later section if that improves the argument and its evidence travels with it.
+Read the Who, What, and How interview record, the Existing Solutions Research report, the Past Delivery Evidence summary, and the Proposal Comparison and Evidence handoff when available. Include the Step 3 Evidence Analysis Brief, asset register, and exhibit files. Use the proposal sections already tagged in those inputs as your starting point. Carry the existing finding, source, and exhibit IDs into the storyboard. Preserve customer context, measured baselines, qualifications, and sharing restrictions. Keep customer facts, external findings, prior results, and proposed targets clear in the wording. Record material gaps or conflicting inputs for review. A claim can move to a later section if that improves the argument and its evidence travels with it.
 
 ## 2. Plan one proposal of 40–50 slides
 
