@@ -1,0 +1,4 @@
+# Relative paths are resolved from this file's directory.
+project_root: ../SolutionConsultingSkillPresentation
+slide_creator_path: slide-creator
+default_slide_preset: Strategy Consulting

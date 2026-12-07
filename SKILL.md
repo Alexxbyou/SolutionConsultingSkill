@@ -1,11 +1,27 @@
 ---
-name: solution-consulting
-description: Develop a customer-facing solution proposal from discovery, research on comparable solutions, evidence analysis, a slide storyboard, and rendered presentation files.
+name: sol-consulting
+description: Create and resume customer presentation projects, run discovery and comparison interviews, research comparable solutions, analyze evidence, draft slide storyboards, and render proposal decks.
 ---
 
 # Solution Consulting
 
-Start at the step the user needs and reuse any completed inputs. Carry source IDs, assumptions, and sharing restrictions through each handoff.
+## Choose the action
+
+Read [settings.yaml](settings.yaml) for shared defaults. Interpret the request after the skill mention as a conversational instruction. Use the project named in the request, then the project explicitly selected in this conversation, then the project containing the current working directory. Ask which project to use if none is available or the destination is ambiguous.
+
+| Example request | Action |
+|---|---|
+| Show settings or set the project folder to /path/to/presentations | Read or update the requested shared settings in `settings.yaml` using the project guide. |
+| Use project reinsurance-cross-sale for this session | Open the existing project, confirm its resolved path, and use that path for the rest of this conversation until the user selects another. |
+| Create a project reinsurance-cross-sale | Initialize a project or show the existing project's status. |
+| Show status or continue reinsurance-cross-sale | Read the project status and artifacts. For continue, resume the first applicable unfinished step. |
+| Start a discovery interview | Run Step 1 with the user. |
+| Research existing solutions or start a comparison interview | Run the requested part of Step 2. |
+| Export or import the discovery or comparison interview | Use the manual chat handoff in the project guide. |
+| Analyze evidence, write the storyboard, or render the proposal | Run Step 3, 4, or 5 directly using the saved or supplied inputs. |
+| Build the full proposal | Run the applicable steps in order, resuming from usable artifacts. Save partial work and wait when an interview needs the user's answer. |
+
+Read the [presentation project guide](references/presentation-project.md) for project creation, artifact paths, status updates, and the manual interview handoff. Carry source IDs, assumptions, and sharing restrictions through each step.
 
 ## 1. Capture customer discovery
 
@@ -25,9 +41,9 @@ Use the [slide write-up guide](references/solution-consulting-slide-writeup-guid
 
 ## 5. Render with the local slide-creator
 
-Resolve `slide-creator/` relative to this `SKILL.md`. Read its local `SKILL.md` and `references/generation-contract.md`. If the checkout is missing, its source is [kaisersong/slide-creator](https://github.com/kaisersong/slide-creator).
+Resolve `slide_creator_path` from `settings.yaml`. Read the checkout's local `SKILL.md` and `references/generation-contract.md`. If the checkout is missing, its source is [kaisersong/slide-creator](https://github.com/kaisersong/slide-creator).
 
-Run from the proposal workspace and set `renderer` to the absolute path to the checkout's `main.py`. Use Python 3.10+ with the dependencies listed in `scripts/requirements-runtime.txt` installed. Set `preset` to the customer's requested preset when provided and to **Strategy Consulting** by default.
+Run from the proposal workspace and set `renderer` to the absolute path to the checkout's `main.py`. Use Python 3.10+ with the dependencies listed in `scripts/requirements-runtime.txt` installed. Set `preset` from the current request, then `project.json` under `settings.slide_preset`, then `default_slide_preset` in `settings.yaml`, in that order.
 
 Query the selected preset before converting the Step 4 storyboard to one schema-valid BRIEF JSON file per planned part. If the user requests the supporting research deck, use its Step 2 storyboard to create and render a separate brief with its own output path. Use the preset selected for the deck being rendered.
 
