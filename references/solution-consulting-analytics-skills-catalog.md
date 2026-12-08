@@ -15,6 +15,34 @@ The Anthropic entries refer to the public [Data plugin for Cowork and Claude Cod
 | Workflow analysis | Explain current or proposed steps, handoffs, bottlenecks, and dependencies | Interview notes, workflow records, or design description | Apply the workflow method in the Evidence Analysis guide. Use Mermaid or an available diagram tool. | Editable flowchart, assumptions, and validation points |
 | Solution and cost comparison | Compare options on customer criteria or test a cost assumption | Options, customer criteria, scoped cost inputs or stated assumptions | Use the comparison handoff and host spreadsheet or Python tooling where useful | Options matrix, cost drivers, comparable figures or sensitivity table |
 
+## Installed skills
+
+### slide-image-search (local, other-skills/)
+
+| Field | Detail |
+|---|---|
+| **Name and source** | slide-image-search · `other-skills/slide-image-search/SKILL.md` · local |
+| **Question it answers** | Finds and downloads open-license logos, icons, and background images for presentation slides when the storyboard asset register has unresolved visual needs |
+| **Inputs** | Storyboard asset IDs and visual intent, existing asset register gaps, company names for logo search, concept names for icon search |
+| **How to run** | Load `other-skills/slide-image-search/SKILL.md`. Classify each unresolved need (logo / icon / background), search the official or licensed source, download, and update the asset register with provenance |
+| **Outputs** | Downloaded files in the asset pool (`logos/`, `icons/`, `backgrounds/`), updated asset register with pool paths and provenance, `<filename>.source.md` files alongside each download |
+| **Limitations** | Cannot override organizational brand restrictions (use text chips or CSS alternatives when logo use is not approved). Cannot verify editorial-only licenses for commercial use. SVGs with embedded scripts are rejected. |
+
+---
+
+### diagram-design (cathrynlavery/diagram-design, v2.6)
+
+| Field | Detail |
+|---|---|
+| **Name and source** | diagram-design · [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) · v2.6 · MIT |
+| **Question it answers** | Creates 54 types of self-contained HTML/SVG diagrams including swimlanes, bar charts, waterfall charts, process flows, architecture diagrams, Gantt schedules, and org charts |
+| **Inputs** | Business workflow descriptions, Mermaid snippets, tabular data, draw.io files |
+| **How to run** | Load `references/diagram-design-skill.md`; follow 3-step workflow: choose semantic pattern → select visual type → draw within budgets (max 9 nodes, 12 arrows). Type-specific references live in `references/diagram-design-refs/`. |
+| **Outputs** | Self-contained HTML file with embedded inline SVG, accessible markup, no external dependencies |
+| **Limitations** | Max 9 nodes and 12 arrows per diagram for clarity; no dark-mode; uses fixed color tokens (paper, ink, accent, muted) |
+
+---
+
 ## Add a skill
 
 Add a short record per skill so the AI can evaluate it before loading its detailed instructions.

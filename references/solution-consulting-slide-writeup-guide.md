@@ -50,7 +50,82 @@ The storyboard is the reviewable master. For rendering, follow [Step 5 in the ma
 
 Stage 5 produces schema-valid `BRIEF.json` inputs from the storyboard. The repository documents **5–40 pages per brief**. Plan two compatible parts for the default 45-slide proposal, one for the 36 core slides and one for the 9 appendix slides. Keep one master page order and consistent visual identity across them. Adjust counts for any renderer-required opening or closing pages before approval. If one combined file is required, use a supported export or assembly workflow and check the resulting page order, notes, and visible content.
 
-## 6. Quality standards — anti-patterns to prevent
+## 6. Visual standards — required exhibit types and sourcing
+
+Consulting proposals of this quality include at least one visual exhibit per two slides. Use inline SVG for all diagrams, charts, and flowcharts — no external image dependencies, no Mermaid runtime, no JavaScript charting libraries. All visuals must render in a single HTML file.
+
+### Required visual types by section
+
+| Section | Required exhibit type | Build approach |
+|---|---|---|
+| Cover | Partner logo chips (branded text pills with hex background) | CSS div with brand hex colors — no SVG needed |
+| Current state (§2) | Process flow SVG: steps as boxes with arrows and capacity annotations | Inline SVG, 4–6 boxes, orthogonal arrows, volume labels above each box |
+| Priority use case (§3) | Before/after diagram or annotated journey SVG | Before/after panels with icon-prefixed bullets; or SVG with annotated flow |
+| Proposed solution (§4) | Architecture zone diagram SVG (3 zones + labeled data-flow arrows) | Inline SVG: coloured zone rectangles, header bands, item rows, dashed/solid directional arrows |
+| Implementation (§5) | Gantt timeline SVG: phase bars with gate diamonds | Inline SVG: horizontal phase bars, Y-axis = phases, X-axis = months, diamond markers at gates |
+| Success measures (§6) | KPI scorecard cards with baseline/target progress bars | CSS grid of 3 cards, each with a filled progress bar (baseline fill, target marker) |
+| Business case (§6) | Waterfall / value bridge SVG | Inline SVG: stepping bars showing each value driver (engagement × uplift × premium − cost = net) |
+| Proof (§7) | Logo chips + summary comparison table | CSS logo chips for each reference; sc-fact-table for head-to-head |
+
+### Partner logo chips (CSS pattern)
+When company logos cannot be embedded as SVG (file too large, not available), create styled text chips:
+```html
+<div style="background:#003781;padding:0.35rem 1rem;border-radius:3px;">
+  <span style="color:white;font-weight:700;font-size:0.78rem;letter-spacing:0.06em;">MUNICH RE</span>
+</div>
+```
+Key brand colors: Munich Re `#003781` · Prudential `#ED1C2E` · TTB `#081B38` (navy) / `#E8A42A` (orange)
+
+### Inline SVG diagram rules (from diagram-design skill, v2.6)
+- `viewBox` only — no fixed `width`/`height` on the SVG element itself; set `style="width:100%;max-height:NNpx;"`
+- `font-family="Inter,system-ui,sans-serif"` on all `<text>` elements (matches slide font)
+- Use `stroke="#c8d1dc"` for grid lines, `fill="#eef2f7"` for zone backgrounds (matches slide palette)
+- Orthogonal arrows only — no diagonal lines; use `<path d="M x1 y1 L x2 y1 L x2 y2">` for elbows
+- Arrow markers defined in `<defs>` with prefix IDs to avoid collisions between slides
+- Maximum 6 boxes per process flow (4 is ideal for a slide)
+- Label all data values directly — no legend references to values not shown
+- Each SVG must include `role="img"` and `aria-label="description"` for accessibility
+
+### Bar chart callout annotation pattern (BCG standard)
+Bar charts with a key insight highlighted should use a callout box with an arrow or line connecting to the annotated bar(s):
+```svg
+<!-- Callout box for highlighted group -->
+<rect x="400" y="30" width="180" height="32" rx="3" fill="#f5f5f5" stroke="#c8d1dc" stroke-width="1"/>
+<text x="490" y="50" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#1a2b4a">Key grouping label: >40% share</text>
+<!-- Arrow from callout to bar -->
+<line x1="400" y1="46" x2="310" y2="90" stroke="#6b7a90" stroke-width="1" marker-end="url(#arrow-sm)"/>
+```
+Place the percentage label **above** each bar; align text center. Add a bottom insight box in the accent or muted color to state the main takeaway from the chart.
+
+### Agenda slide HTML pattern
+Build agenda slides using a simple list layout. Use CSS classes to highlight the current section:
+```html
+<!-- Agenda slide structure -->
+<div class="sc-agenda-layout">
+  <div class="sc-agenda-item sc-agenda-past">§1 — Executive summary</div>
+  <div class="sc-agenda-item sc-agenda-active sc-agenda-current">
+    §2 — Current state and business impact
+    <ul class="sc-agenda-sub">
+      <li class="sc-agenda-sub-active">2.01 — The bank–insurer channel</li>
+      <li>2.02 — Current workflow</li>
+    </ul>
+  </div>
+  <div class="sc-agenda-item sc-agenda-future">§3 — Priority use case</div>
+</div>
+```
+Use `color: var(--accent)` + `font-weight: 700` for `.sc-agenda-current`. Use `color: var(--text-muted)` for `.sc-agenda-future` and `.sc-agenda-past`.
+
+### Data analysis before charts
+Run the pilot-sensitivity.py script (or equivalent) before building any chart to get actual numbers:
+```
+python3 evidence/exhibits/pilot-sensitivity.py
+```
+Real numbers from this run: 435/arm (conversion, 80% power), 10,795/arm (high-risk), 45 incremental policies, THB 66k–111k cost per incremental policy. Use these instead of rounded estimates.
+
+### Simulated data tracking
+Any value used in a chart or KPI card that is not client-confirmed must appear in `simulated-data-log.md`. Add a row for every new assumed value used in a visual exhibit.
+
+## 7. Quality standards — anti-patterns to prevent
 
 Apply these rules when writing storyboard content and when reviewing rendered output. Each rule names a failure mode observed in prior deliverables.
 
@@ -67,6 +142,10 @@ Apply these rules when writing storyboard content and when reviewing rendered ou
 
 ### Navigation and structure
 - **Agenda slides are required.** The proposal must include one global agenda slide immediately after the cover, and one section-divider agenda slide at the start of each major section transition. The current section heading must be visually distinguished (bold, accent colour) from future sections (muted). Omitting agenda slides removes orientation for the buyer.
+  - Use the **same layout** for every agenda slide (global + all section dividers). Only the highlighted section changes.
+  - **Global agenda**: appears at position 2 (after cover). All sections are shown; none are highlighted yet or the first section is active.
+  - **Section-divider agenda**: appears immediately before the first content slide of that section. The current section heading is bold and in accent colour. Prior sections are muted. Future sections are muted. Sub-slides of the current section can be listed as indented items below the heading.
+  - This creates a navigation rhythm the audience can follow across a 30+ slide deck — matching the standard set by BCG and McKinsey proposals.
 - **Slide headlines must be action conclusions, not topic labels.** Write the takeaway the buyer should retain, not the category name. `"AI scoring adds 22 incremental sales per month at current engagement volume"` is a headline. `"Proposed solution"` is a label.
 
 ### Proposal-level consistency
